@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کدال OCR | استخراج و پرسش‌وپاسخ گزارش</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <h1>کدال OCR & Doc Understanding</h1>
+      <p>استخراج ساختاریافته · ذخیره‌سازی · جستجو · پرسش‌وپاسخ</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>بارگذاری گزارش PDF (OCR + معیارهای مالی)</h2>
+      <form id="uploadForm">
+        <input type="file" id="pdfFile" accept=".pdf" multiple />
+        <button type="submit">پردازش و ذخیره</button>
+      </form>
+      <p class="hint">PDF اسکن‌شده (CamScanner) با EasyOCR فارسی پردازش می‌شود.</p>
+      <p id="uploadMsg" class="msg"></p>
+    </section>
+
+    <section class="card">
+      <h2>جستجوی معنایی</h2>
+      <input type="text" id="searchQ" placeholder="مثال: سود خالص فولاد در فصل دوم" />
+      <button id="searchBtn">جستجو</button>
+      <div id="searchResults" class="results"></div>
+    </section>
+
+    <section class="card span-2">
+      <h2>پرسش و پاسخ (RAG)</h2>
+      <textarea id="question" rows="3" placeholder="سوال خود را بپرسید..."></textarea>
+      <div class="row">
+        <select id="reportFilter">
+          <option value="">همه گزارش‌ها</option>
+        </select>
+        <label><input type="checkbox" id="useLlm" /> استفاده از LLM (نیاز به API Key)</label>
+        <button id="askBtn">پرسش</button>
+      </div>
+      <div id="answer" class="answer"></div>
+      <div id="sources" class="results"></div>
+    </section>
+
+    <section class="card span-2">
+      <h2>گزارش‌های ذخیره‌شده</h2>
+      <div id="reportsList" class="reports"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
